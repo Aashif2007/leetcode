@@ -9,7 +9,7 @@ class LRUCache:
         if key not in self.cache:
             return -1
 
-        self.cache.move_to_end(key)  # Mark it as recently used
+        self.cache.move_to_end(key)  
         return self.cache[key]
 
     def put(self, key: int, value: int) -> None:
@@ -19,4 +19,4 @@ class LRUCache:
         self.cache[key] = value
 
         if len(self.cache) > self.capacity:
-            self.cache.popitem(last=False)  # Remove least recently used
+            self.cache.popitem(last=False)
